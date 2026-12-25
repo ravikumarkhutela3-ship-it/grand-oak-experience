@@ -40,8 +40,7 @@ export function Hero() {
         </h1>
         <p data-rise className="font-display mt-2 text-[clamp(1.25rem,2.5vw,2.15rem)]">A Place to Call Home.</p>
         <p data-rise className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-charcoal">
-          <span className="flex items-center gap-1.5"><MapPin size={15} className="text-bronze-deep" /> Sector 8, Palwal, Haryana</span>
-          <span>by RPS Rudrom</span>
+          <span className="flex items-center gap-1.5"><MapPin size={15} className="text-bronze-deep" /> Sector 8, Haryana</span>
         </p>
       </div>
       <div data-hero className="shell relative mt-auto flex items-end justify-between gap-4 pb-6">
