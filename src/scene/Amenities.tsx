@@ -215,7 +215,7 @@ export function LocationPin() {
       {shown && (
         <Html position={[0, 53, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
           <div className="tag">
-            <strong>Sector 8, Palwal</strong>
+            <strong>Sector 8, Haryana</strong>
             <span>Symbolic marker, not surveyed</span>
           </div>
         </Html>
