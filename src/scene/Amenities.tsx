@@ -1,9 +1,13 @@
 import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { AMENITIES } from '../data/project'
 import { live } from '../lib/live'
+import { flora } from './assets'
+import { Cars } from './Cars'
+import { shrubMaterial } from './foliage'
+import { Instanced, type Item } from './Instanced'
 import { useStore } from '../lib/store'
 import { ZONES } from './zones'
 
@@ -16,13 +20,9 @@ function Block({ p, s, c, r = 0 }: { p: V; s: V; c: string; r?: number }) {
     </mesh>
   )
 }
-function Bush({ p, s = 1, c = '#5f7a45' }: { p: V; s?: number; c?: string }) {
-  return (
-    <mesh position={p} scale={s} castShadow>
-      <icosahedronGeometry args={[0.7, 1]} />
-      <meshStandardMaterial color={c} roughness={1} flatShading />
-    </mesh>
-  )
+function Bush({ p, s = 1, c = '#93a56c' }: { p: V; s?: number; c?: string }) {
+  const items = useMemo(() => [{ p: [p[0], 0.08, p[2]] as V, s: [s * 1.9, s * 1.9, s * 1.9] as V, r: p[0] * 3 + p[2], c }], [p[0], p[2], s, c])
+  return <Instanced items={items} geometry={flora.shrub} material={shrubMaterial} />
 }
 function Disc({ r, y, c, x = 0, z = 0, inner = 0 }: { r: number; y: number; c: string; x?: number; z?: number; inner?: number }) {
   return (
@@ -40,7 +40,7 @@ function Garden() {
       <Disc r={6.4} inner={5.1} y={0.09} c="#d8cdb6" />
       <Disc r={2.2} y={0.1} c="#cbbd9f" />
       {ring.map((a, i) => (
-        <Bush key={i} p={[Math.cos(a) * 3.8, 0.35, Math.sin(a) * 3.8]} s={0.65 + (i % 3) * 0.16} c={['#6d8749', '#8d9a5b', '#a9875c'][i % 3]} />
+        <Bush key={i} p={[Math.cos(a) * 3.8, 0.35, Math.sin(a) * 3.8]} s={0.65 + (i % 3) * 0.16} c={['#9bab72', '#b3ba7c', '#dba488'][i % 3]} />
       ))}
       {[0.6, 2.7, 4.8].map((a) => (
         <group key={a} position={[Math.cos(a) * 7.3, 0, Math.sin(a) * 7.3]} rotation-y={-a}>
@@ -69,18 +69,20 @@ function Pavilion() {
   )
 }
 function Parking() {
-  const cars = ['#e9e4da', '#44524a', '#9c8566', '#c9cbc8', '#33383d']
+  const parked = useMemo(() => {
+    const at = (i: number, z: number, c: string): Item => ({ p: [-6.6 + i * 2.2, 0.1, z], s: [1, 1, 1], r: z > 0 ? Math.PI : 0, c })
+    return {
+      hatch: [at(0, -4.3, '#e9e8e4'), at(6, -4.3, '#4a5a52'), at(6, 4.3, '#c9cbc8')],
+      saloon: [at(2, -4.3, '#b9bec4'), at(4, 4.3, '#1d2126')],
+      wedge: [at(4, -4.3, '#e8a90c')],
+      supercar: [at(1, 4.3, '#c00d10')],
+    }
+  }, [])
   return (
     <>
       <Block p={[0, 0.05, 0]} s={[17, 0.1, 15]} c="#77746d" />
       {Array.from({ length: 8 }, (_, i) => [-4.3, 4.3].map((z) => <Block key={`${i}${z}`} p={[-7.7 + i * 2.2, 0.12, z]} s={[0.1, 0.02, 4.4]} c="#ece5d2" />))}
-      {[[0, -4.3], [1, -4.3], [3, -4.3], [5, -4.3], [1, 4.3], [4, 4.3], [6, 4.3]].map(([i, z], k) => (
-        <group key={k} position={[-6.6 + i * 2.2, 0, z]}>
-          <Block p={[0, 0.62, 0]} s={[1.6, 0.6, 3.4]} c={cars[k % 5]} />
-          <Block p={[0, 1.13, -0.2]} s={[1.45, 0.46, 1.8]} c="#3f4d52" />
-          {[-0.78, 0.78].map((x) => [-1.1, 1.1].map((dz) => <Block key={`${x}${dz}`} p={[x, 0.34, dz]} s={[0.2, 0.55, 0.62]} c="#25272a" />))}
-        </group>
-      ))}
+      {(Object.keys(parked) as (keyof typeof parked)[]).map((model) => <Cars key={model} model={model} items={parked[model]} />)}
       {[-6, -2, 2, 6].map((x) => <Bush key={x} p={[x, 0.45, 0]} />)}
     </>
   )
@@ -106,7 +108,7 @@ function Gate() {
           <Block p={[0, 1.2, 0]} s={[0.7, 2.4, 0.7]} c="#b3a58d" />
           <mesh position={[0, 2.6, 0]}>
             <sphereGeometry args={[0.26, 14, 10]} />
-            <meshStandardMaterial color="#fff2d4" emissive="#ffc476" emissiveIntensity={1.6} />
+            <meshStandardMaterial color="#fff2d4" emissive="#ffc476" emissiveIntensity={4} />
           </mesh>
         </group>
       ))}

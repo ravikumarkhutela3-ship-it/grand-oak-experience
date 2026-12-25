@@ -13,11 +13,11 @@ export const ROOF = floorBase(B.floors + 1)
 export type Box3 = { min: [number, number, number]; max: [number, number, number] }
 
 export const HIGHLIGHTS: Record<string, { box: Box3; anchor: [number, number, number] }> = {
-  'ex-entrance': { box: { min: [-6.2, 0.65, 5.9], max: [2.2, 4.5, 9.4] }, anchor: [-5.4, 4.5, 9.4] },
+  'ex-entrance': { box: { min: [-6.4, 0.65, 5.1], max: [2.4, 4.55, 9.4] }, anchor: [-5.4, 4.55, 9.4] },
   'ex-residential': { box: { min: [-12.3, floorBase(3), -6.3], max: [12.3, floorBase(6), 6.35] }, anchor: [10.5, floorBase(5) + 1, 6.4] },
-  'ex-layouts': { box: { min: [-12.3, floorBase(5), 0], max: [-3.6, floorBase(6), 7.75] }, anchor: [-10.8, floorBase(6), 7.7] },
+  'ex-layouts': { box: { min: [-12.15, floorBase(5), 0], max: [-3.62, floorBase(6), 7.5] }, anchor: [-10.8, floorBase(6), 7.5] },
   'ex-light': { box: { min: [11.7, floorBase(1), -4.9], max: [13.1, ROOF, 4.9] }, anchor: [13.1, floorBase(7), 1.5] },
-  'ex-balcony': { box: { min: [3.05, floorBase(7), 5.9], max: [7.45, floorBase(8), 7.8] }, anchor: [3.1, floorBase(7) + 1.2, 7.8] },
+  'ex-balcony': { box: { min: [3.02, floorBase(7), 4.8], max: [7.48, floorBase(8), 7.45] }, anchor: [3.1, floorBase(7) + 1.2, 7.45] },
 }
 
 export const unitBox = (floor: number): Box3 => ({

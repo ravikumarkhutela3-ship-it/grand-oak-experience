@@ -59,7 +59,12 @@ export function resolveShot(id: string, s: S): Shot {
     case 'hero':
       return shot({ target: [0, 14, 0], az: 0.52, el: 0.085, dist: 112, sy: 0.205, mood: 0.12 })
     case 'ex-entrance':
-      return shot({ target: [-1.5, 4.2, 6], az: -0.36, el: 0.07, dist: 39, sx: 0.15, mood: 0.1 })
+      return shot({ target: [2.2, 3.4, 7], az: -0.3, el: 0.085, dist: 41, sx: 0.15, mood: 0.1 })
+    case 'ex-cars':
+      // Portrait screens step back along the drive so all three cars fit.
+      return window.innerWidth < window.innerHeight
+        ? shot({ target: [7.9, 0.75, 12.6], az: -0.58, el: 0.14, dist: 12, fov: 42, mood: 0.12 })
+        : shot({ target: [7.4, 0.75, 12.6], az: -0.83, el: 0.13, dist: 9.6, fov: 42, sx: -0.14, mood: 0.12 })
     case 'ex-residential':
       return shot({ target: [0, 15.5, 0], az: 0.56, el: 0.08, dist: 78, sx: -0.14, mood: 0.14 })
     case 'ex-layouts':

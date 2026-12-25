@@ -147,6 +147,8 @@ export function CameraRig() {
     live.wall = p.wall
     live.camX = camera.position.x
     live.camZ = camera.position.z
+    live.dist = p.dist
+    live.ty = p.target[1]
     live.tx = p.target[0]
     live.tz = p.target[2]
     live.topDown = flat ? 1 : 0
