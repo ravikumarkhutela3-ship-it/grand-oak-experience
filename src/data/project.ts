@@ -35,6 +35,13 @@ export const EXPLORE_STOPS = [
     side: 'left',
   },
   {
+    id: 'ex-cars',
+    title: 'The Forecourt',
+    where: 'Front court',
+    body: 'Three cars drawn up on the paving beside the entrance, a few steps from the door.',
+    side: 'right',
+  },
+  {
     id: 'ex-residential',
     title: 'Residential Spaces',
     where: 'Middle levels',

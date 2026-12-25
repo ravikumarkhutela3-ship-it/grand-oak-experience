@@ -5,30 +5,32 @@ import * as THREE from 'three'
 import { LAYOUTS, type Furniture, type Layout, type Room, type Wall } from '../data/layouts'
 import { live } from '../lib/live'
 import { useStore } from '../lib/store'
-import { plankTexture, tileTexture } from './textures'
+import { flora } from './assets'
+import { shrubMaterial } from './foliage'
+import { Instanced } from './Instanced'
+import { surface } from './surface'
 
 const H = 2.7
 const std = (color: string, roughness = 0.85, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra })
 
 const m = {
-  plaster: std('#eee7d8', 0.94),
-  accent: std('#365642', 0.9),
+  plaster: surface(std('#ece4d4', 0.94), 'plaster', { scale: 0.6, tone: 0.45, bump: 0.35 }),
+  accent: surface(std('#365642', 0.9), 'plaster', { scale: 0.6, tone: 0.6, bump: 0.35 }),
   cut: std('#34373a', 0.9),
   frame: std('#3a3d3f', 0.4, 0.6),
   glass: std('#bcd8d6', 0.05, 0.3, { transparent: true, opacity: 0.22, depthWrite: false }),
   bronze: std('#9a7448', 0.32, 0.8),
-  oak: std('#a98259', 0.55),
-  walnut: std('#6f5138', 0.5),
-  linen: std('#d9cfbc', 0.97),
+  oak: surface(std('#b98d60', 0.55), 'wood', { scale: 0.8, tone: 0.8, bump: 0.3, joinery: true }),
+  walnut: surface(std('#7a573b', 0.5), 'wood', { scale: 0.8, tone: 0.8, bump: 0.3, joinery: true }),
+  linen: surface(std('#e0d6c3', 0.97), 'fabric', { scale: 1.6, tone: 0.7, bump: 0.7 }),
   white: std('#f6f2ea', 0.5),
-  forest: std('#2f4d3b', 0.92),
-  clay: std('#b59672', 0.9),
+  forest: surface(std('#34553f', 0.92), 'fabric', { scale: 1.6, tone: 0.7, bump: 0.7 }),
+  clay: surface(std('#bd9a72', 0.9), 'fabric', { scale: 1.6, tone: 0.7, bump: 0.7 }),
   stoneTop: std('#d8d3c8', 0.25, 0.1),
   charcoal: std('#2f3133', 0.55, 0.2),
   screen: std('#14181b', 0.12, 0.5),
-  leaf: std('#557043', 0.9, 0, { flatShading: true }),
-  glow: std('#fff0d2', 0.6, 0, { emissive: new THREE.Color('#ffc57a'), emissiveIntensity: 1.8 }),
+  glow: std('#fff0d2', 0.6, 0, { emissive: new THREE.Color('#ffc57a'), emissiveIntensity: 3.2 }),
 }
 /** Walls get a dark top face so a view from above reads like a section drawing. */
 const wallFaces = (side: THREE.Material) => [side, side, m.cut, side, side, side]
@@ -165,11 +167,7 @@ function Piece({ f }: { f: Furniture }) {
       body = (
         <>
           <Cyl p={[0, 0.24, 0]} r={w * 0.38} r2={w * 0.28} h={0.46} mat={m.clay} />
-          {[[0, 0.85, 0, 1], [0.12, 1.15, 0.05, 0.68], [-0.13, 1.03, -0.07, 0.72]].map(([x, y, z, s], i) => (
-            <mesh key={i} position={[x, y, z]} scale={s * w * 0.62} material={m.leaf} castShadow>
-              <icosahedronGeometry args={[1, 1]} />
-            </mesh>
-          ))}
+          <Instanced items={[0, 2.1, 4.2].map((r, i) => ({ p: [0, 0.4 + i * 0.16, 0], s: [w * (1.5 - i * 0.25), w * (1.9 + i * 0.35), w * (1.5 - i * 0.25)], r, c: ['#94a870', '#a3b07a', '#879c68'][i] }))} geometry={flora.shrub} material={shrubMaterial} />
         </>
       )
       break
@@ -308,28 +306,21 @@ function WallPiece({ wall }: { wall: Wall }) {
   )
 }
 
-function RoomFloor({ room, maps }: { room: Room; maps: Record<string, THREE.Texture> }) {
-  const mat = useMemo(() => {
-    const key = room.type === 'bath' || room.type === 'kitchen' ? 'tile' : room.type === 'balcony' ? 'stone' : 'wood'
-    const map = maps[key].clone()
-    const unit = key === 'wood' ? 3.2 : key === 'tile' ? 1.4 : 1.1
-    map.repeat.set(room.w / unit, room.d / unit)
-    map.offset.set(room.x / unit, 0)
-    map.needsUpdate = true
-    return new THREE.MeshStandardMaterial({ map, roughness: key === 'wood' ? 0.55 : 0.4 })
-  }, [room, maps])
+const floors = {
+  wood: surface(std('#c0966a', 0.5), 'wood', { scale: 0.42, tone: 0.9, bump: 0.35 }),
+  tile: surface(std('#ddd6c8', 0.34), 'paver', { scale: 0.34, tone: 0.6, bump: 0.5 }),
+  stone: surface(std('#c4b89f', 0.7), 'stone', { scale: 0.6, tone: 0.9, bump: 0.8 }),
+}
+function RoomFloor({ room }: { room: Room }) {
+  const key = room.type === 'bath' || room.type === 'kitchen' ? 'tile' : room.type === 'balcony' ? 'stone' : 'wood'
   return (
-    <mesh rotation-x={-Math.PI / 2} position={[room.x + room.w / 2, 0.012, room.z + room.d / 2]} material={mat} receiveShadow>
+    <mesh rotation-x={-Math.PI / 2} position={[room.x + room.w / 2, 0.012, room.z + room.d / 2]} material={floors[key]} receiveShadow>
       <planeGeometry args={[room.w, room.d]} />
     </mesh>
   )
 }
 
 function Model({ layout }: { layout: Layout }) {
-  const maps = useMemo(
-    () => ({ wood: plankTexture(), tile: tileTexture('#d5cebf', '#b4ab98'), stone: tileTexture('#b9ae99', '#978c77') }),
-    [],
-  )
   const bounds = useMemo(() => {
     const xs = layout.rooms.flatMap((r) => [r.x, r.x + r.w])
     const zs = layout.rooms.flatMap((r) => [r.z, r.z + r.d])
@@ -341,7 +332,7 @@ function Model({ layout }: { layout: Layout }) {
     <group>
       <Soft p={[bounds.x, -0.26, bounds.z]} s={[bounds.w + 0.5, 0.5, bounds.d + 0.5]} mat={m.plaster} r={0.04} />
       <Hard p={[bounds.x, -0.9, bounds.z]} s={[bounds.w - 0.6, 0.8, bounds.d - 0.6]} mat={m.forest} />
-      {layout.rooms.map((r) => <RoomFloor key={r.id} room={r} maps={maps} />)}
+      {layout.rooms.map((r) => <RoomFloor key={r.id} room={r} />)}
       {layout.walls.map((w, i) => <WallPiece key={i} wall={w} />)}
       {layout.furniture.map((f, i) => <Piece key={i} f={f} />)}
       <pointLight position={[living.x + living.w / 2, 2.2, living.z + living.d / 2]} color="#ffd3a0" intensity={6} distance={9} decay={1.6} />
