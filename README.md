@@ -26,8 +26,8 @@ Test switches: `?nogl` (fallback), `?quality=low`, `?quality=high`.
 | Enquiry handling (currently browser-only) | src/lib/enquiry.ts |
 
 ## Before going live
-- Get written approval from RPS Rudrom Infra LLP to use the project name.
-- Verify RERA registration HRERA-PKL-PWL-998-2026 on haryanarera.gov.in (taken from the brief, not independently confirmed).
+- Get written approval from the developer to use the project name.
+- Verify the project's RERA registration on the official portal and add it to the site.
 - Replace illustrative building, plans, amenities and map with approved material.
 - Connect the enquiry form to an approved backend with consent and privacy wording; set the WhatsApp number.
 - Remove the prototype notices and the `noindex` tag only after the above.

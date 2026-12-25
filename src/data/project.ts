@@ -4,11 +4,9 @@
  * Move an item from PENDING_FACTS to KNOWN_FACTS once official documents confirm it.
  */
 export const KNOWN_FACTS = [
-  { label: 'Project', value: 'Grand Oak by RPS Rudrom' },
-  { label: 'Location', value: 'Sector 8, Palwal, Haryana' },
-  { label: 'Developer', value: 'RPS Rudrom Infra LLP' },
+  { label: 'Project', value: 'Grand Oak' },
+  { label: 'Location', value: 'Sector 8, Haryana' },
   { label: 'Project category', value: 'Affordable Group Housing' },
-  { label: 'RERA registration', value: 'HRERA-PKL-PWL-998-2026' },
 ] as const
 
 export const PENDING_FACTS = [
@@ -21,10 +19,6 @@ export const PENDING_FACTS = [
   'Amenities',
   'Construction status',
 ] as const
-
-export const RERA_PORTAL = 'https://haryanarera.gov.in/'
-export const MAP_SEARCH =
-  'https://www.google.com/maps/search/?api=1&query=Sector+8+Palwal+Haryana'
 
 export const EXPLORE_STOPS = [
   {

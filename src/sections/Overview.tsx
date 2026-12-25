@@ -1,8 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { ExternalLink } from 'lucide-react'
 import { useRef } from 'react'
-import { KNOWN_FACTS, PENDING_FACTS, RERA_PORTAL } from '../data/project'
+import { KNOWN_FACTS, PENDING_FACTS } from '../data/project'
 import { useStore } from '../lib/store'
 
 export function Overview() {
@@ -35,9 +34,6 @@ export function Overview() {
             </div>
           ))}
         </dl>
-        <a href={RERA_PORTAL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-bronze-deep underline underline-offset-4">
-          Check the registration on the Haryana RERA portal <ExternalLink size={14} />
-        </a>
 
         <div className="mt-6 grid grid-cols-2 gap-px bg-oak/20">
           {[[KNOWN_FACTS.length, 'details taken from the project brief'], [PENDING_FACTS.length, 'details awaiting official documents']].map(([n, label]) => (

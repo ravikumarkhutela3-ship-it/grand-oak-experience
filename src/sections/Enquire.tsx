@@ -92,7 +92,7 @@ export function Enquire() {
             ))}
           </div>
           <p className="mt-4 border-l-2 border-bronze pl-3 text-sm leading-snug">
-            Prototype only. Test entries stay in this browser. Nothing is sent to RPS Rudrom and no booking is made.
+            Prototype only. Test entries stay in this browser. Nothing is sent to the developer and no booking is made.
           </p>
 
           {whatsapp ? (
@@ -151,10 +151,10 @@ export function Enquire() {
         <div className="shell grid gap-6 py-10 md:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="font-display text-3xl">Grand Oak</p>
-            <p className="mt-2 text-sm text-limewash/80">{KNOWN_FACTS[1].value}<br />{KNOWN_FACTS[2].value}<br />RERA {KNOWN_FACTS[4].value}</p>
+            <p className="mt-2 text-sm text-limewash/80">{KNOWN_FACTS[1].value}<br />{KNOWN_FACTS[2].value}</p>
           </div>
           <p className="max-w-[40rem] self-end text-[0.82rem] leading-relaxed text-limewash/80">
-            This is a concept prototype and not an official website of the developer. The building, landscape, apartment interiors, floor plans and lifestyle ideas are illustrative and do not describe the actual project. Confirm all details against official documents and the Haryana RERA record.
+            This is a concept prototype and not an official website of the developer. The building, landscape, apartment interiors, floor plans and lifestyle ideas are illustrative and do not describe the actual project. Confirm all details against official documents.
           </p>
         </div>
       </footer>

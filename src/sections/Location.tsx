@@ -1,14 +1,13 @@
-import { ExternalLink, Landmark, MapPin, Route } from 'lucide-react'
-import { MAP_SEARCH } from '../data/project'
+import { Landmark, Route } from 'lucide-react'
 
 export function Location() {
   return (
     <section data-shot="location" aria-label="Location" className="shell flex min-h-[130svh] items-center py-24 max-md:items-end max-md:pt-[46svh] max-md:pb-6 md:justify-end">
       <div className="glass w-full max-w-[31rem] !bg-limewash/90 p-5 md:p-9">
-        <h2 className="title">Sector 8, Palwal</h2>
-        <p className="mt-3 text-[0.97rem] leading-relaxed">Grand Oak by RPS Rudrom is located in Sector 8, Palwal, in the state of Haryana.</p>
+        <h2 className="title">Sector 8, Haryana</h2>
+        <p className="mt-3 text-[0.97rem] leading-relaxed">Grand Oak is located in Sector 8, in the state of Haryana.</p>
         <figure className="m-0 mt-5">
-          <svg viewBox="0 0 400 230" className="block w-full bg-sand" role="img" aria-label="Map placeholder with a symbolic marker for Sector 8, Palwal">
+          <svg viewBox="0 0 400 230" className="block w-full bg-sand" role="img" aria-label="Map placeholder with a symbolic marker for Sector 8, Haryana">
             <defs>
               <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line y2="10" stroke="#8c6a43" strokeOpacity=".22" />
@@ -29,9 +28,6 @@ export function Location() {
           </svg>
           <figcaption className="note mt-2">The shapes above do not represent real roads or the project boundary.</figcaption>
         </figure>
-        <a href={MAP_SEARCH} target="_blank" rel="noreferrer" className="btn btn-solid mt-4">
-          <MapPin size={16} /> Search Sector 8 in Google Maps <ExternalLink size={13} />
-        </a>
         <ul className="mt-5">
           {[[Landmark, 'Nearby landmarks'], [Route, 'Connectivity and travel']].map(([Icon, label]) => {
             const I = Icon as typeof Route
