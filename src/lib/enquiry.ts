@@ -47,7 +47,7 @@ export function validate(e: Enquiry, today: string) {
 export function whatsappText(e: Enquiry) {
   return [
     '[Test message from a concept prototype]',
-    `Hello, I am interested in Grand Oak, Sector 8, Palwal (${e.interest.toLowerCase()}).`,
+    `Hello, I am interested in Grand Oak, Sector 8, Haryana (${e.interest.toLowerCase()}).`,
     e.name.trim() && `Name: ${e.name.trim()}`,
     e.interest === 'Site visit' && e.date && `Preferred visit date: ${e.date}`,
     e.message.trim(),
