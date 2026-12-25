@@ -80,7 +80,7 @@ export const AMENITIES = [
   {
     id: 'parking',
     title: 'Parking',
-    body: 'Marked bays set to one side so the front court stays calm.',
+    body: 'Marked bays set to one side, with planted strips between the rows.',
     items: ['Resident bays', 'Visitor bays', 'Planted dividers'],
   },
   {
